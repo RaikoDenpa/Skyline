@@ -1,0 +1,11 @@
+{
+    "name": "skyline-theme",
+    "displayName": "Skyline",
+    "version": "1.0.0",
+    "publisher": "skyline",
+    "engines": { "vscode": "^1.80.0" },
+    "categories": ["Themes"],
+    "contributes": {
+        "themes": [{ "label": "Skyline", "uiTheme": "vs-dark", "path": "./themes/skyline.json" }]
+    }
+}

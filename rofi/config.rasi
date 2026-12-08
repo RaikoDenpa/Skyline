@@ -1,0 +1,49 @@
+configuration {
+    modes: "drun,run,window,filebrowser";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    font: "IBM Plex Sans 11";
+    terminal: "kitty";
+    display-drun: "apps";
+    display-run: "run";
+    display-window: "windows";
+    display-filebrowser: "files";
+    display-emoji: "emoji";
+    drun-display-format: "{name}";
+    sidebar-mode: true;
+}
+
+/* start from nothing, rofi's stock theme leaks through otherwise */
+@theme "/dev/null"
+
+/* same box as the quickshell drawers */
+* {
+    background-color: transparent;
+    text-color: #a59fbd;
+}
+
+window {
+    location: center;
+    width: 520px;
+    border: 2px;
+    border-color: #c3a2f2;
+    background-color: #1f1c2b;
+}
+
+inputbar { padding: 16px 18px; spacing: 12px; children: [ prompt, entry ]; }
+prompt { text-color: #c3a2f2; }
+entry { text-color: #e4e0f6; placeholder: ""; }
+
+listview { lines: 9; scrollbar: false; fixed-height: false; }
+element { padding: 8px 18px; spacing: 12px; }
+element selected { background-color: #37334a; }
+element-icon { size: 22px; }
+element-text { vertical-align: 0.5; text-color: inherit; }
+element selected.normal { text-color: #e4e0f6; }
+element urgent { text-color: #f2688f; }
+
+mode-switcher { border: 1px 0 0; border-color: #37334a; }
+button { padding: 10px; text-color: #7d7796; }
+button selected { text-color: #79b5f5; }
+
+message { padding: 0 18px 12px; }

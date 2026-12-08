@@ -1,0 +1,18 @@
+[general]
+framerate = 60
+bar_width = 2
+bar_spacing = 1
+
+[output]
+method = noncurses
+orientation = bottom
+
+[color]
+gradient = 1
+gradient_count = 3
+gradient_color_1 = '#79b5f5'
+gradient_color_2 = '#c3a2f2'
+gradient_color_3 = '#f0a8d8'
+
+[smoothing]
+noise_reduction = 70

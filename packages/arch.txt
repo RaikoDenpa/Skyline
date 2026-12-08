@@ -1,0 +1,26 @@
+# desktop
+hyprland quickshell hypridle hyprpicker hyprpolkitagent
+xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs xdg-utils
+qt5-wayland qt6-wayland papirus-icon-theme adw-gtk-theme
+rofi rofi-emoji cliphist wl-clipboard wtype grim slurp brightnessctl playerctl
+gnome-keyring
+
+# login and lock
+sddm qt6-declarative qt6-5compat qt6-svg qt6-multimedia qt6-multimedia-ffmpeg
+
+# terminal
+kitty fish fastfetch cava btop eza bat fd ripgrep fzf zoxide
+unzip 7zip wget nano man-db
+
+# apps
+firefox nautilus gvfs gvfs-mtp file-roller loupe mpv yt-dlp pavucontrol
+
+# fonts
+ttf-ibm-plex noto-fonts noto-fonts-cjk noto-fonts-emoji
+
+# sound, network, power
+pipewire pipewire-alsa pipewire-pulse wireplumber
+networkmanager network-manager-applet bluez bluez-utils blueman upower
+
+# needed by the installer
+git base-devel pciutils

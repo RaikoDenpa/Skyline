@@ -1,0 +1,11 @@
+{
+    "workbench.colorTheme": "Skyline",
+    "editor.fontFamily": "'IBM Plex Mono', monospace",
+    "editor.fontSize": 14,
+    "editor.lineHeight": 1.6,
+    "editor.minimap.enabled": false,
+    "editor.smoothScrolling": true,
+    "terminal.integrated.defaultProfile.linux": "fish",
+    "terminal.integrated.fontSize": 13,
+    "window.titleBarStyle": "custom"
+}
