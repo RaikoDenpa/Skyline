@@ -125,11 +125,22 @@ sed -i \
     -e 's/#d06880/#79b5f5/' \
     -e 's/#e8e4f0/#e4e0f6/' \
     -e 's/#8050c8d8/#80c3a2f2/' \
-    -e 's/color: "black"; opacity: 0.3 /color: "#2b1a4a"; opacity: 0.4 /' \
+    -e 's/color: "black"; opacity: 0.3 /color: "#2b1a4a"; opacity: 0.12 /' \
+    -e 's/model: 40$/model: 0/' \
+    "$theme/Main.qml"
+# login box goes under the clock, the middle of the picture is taken
+sed -i \
+    -e 's/anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottomMargin: 80 \* s/anchors.top: parent.top; anchors.left: parent.left; anchors.topMargin: 250 * s; anchors.leftMargin: 60 * s/' \
+    -e 's/width: 360 \* s; spacing: 30 \* s/width: 270 * s; spacing: 12 * s/' \
+    -e '/User Field/,/width: unt/ s/anchors.horizontalCenter: parent.horizontalCenter/anchors.left: parent.left/' \
+    -e 's/TextInput.AlignHCenter/TextInput.AlignLeft/' \
+    -e 's/anchors.centerIn: parent; text: "CONNECTING..."/anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; text: "CONNECTING..."/' \
+    -e '/id: err;/ s/anchors.horizontalCenter: parent.horizontalCenter/anchors.left: parent.left/' \
     "$theme/Main.qml"
 sed -i 's/pixel-night-city/skyline/' "$theme/metadata.desktop"
-# the video has a recorder's fps counter in the corner, zoom just past it
-sed -i 's/fillMode: VideoOutput.PreserveAspectCrop/&; scale: 1.035/' "$theme/BackgroundVideo.qml"
+sed -i -e 's/^background=.*/background=background.png/' -e 's/^type=.*/type=image/' "$theme/theme.conf"
+rm "$theme/bg.mp4"
+cp "$here"/login/* "$theme/"
 
 rm -rf "$locker"
 cp -r "$qylock/quickshell-lockscreen" "$locker"
@@ -213,6 +224,23 @@ if has code && has bsdtar; then
     fi
     seed "$here/vscode/settings.json" "$config/Code/User/settings.json"
     seed <(echo '{ "password-store": "gnome-libsecret" }') "$HOME/.vscode/argv.json"
+fi
+
+# --- spotify ----------------------------------------------------------------
+
+if has spicetify; then
+    link "$here/spicetify/skyline" "$config/spicetify/Themes/skyline"
+    spotify=$data/spotify-launcher/install/usr/share/spotify
+    if [[ -d $spotify && -e $config/spotify/prefs ]]; then
+        spicetify config spotify_path "$spotify" prefs_path "$config/spotify/prefs" \
+            current_theme skyline color_scheme base inject_css 1 replace_colors 1 >/dev/null
+        # first run needs a backup, later runs just reapply
+        if ! spicetify apply -n </dev/null >/dev/null 2>&1 && ! spicetify backup apply -n </dev/null >/dev/null 2>&1; then
+            note "Spicetify couldn't theme Spotify. Run 'spicetify backup apply' to see why."
+        fi
+    else
+        note "Open Spotify once and log in, then run ./install.sh again to theme it."
+    fi
 fi
 
 # --- system -----------------------------------------------------------------

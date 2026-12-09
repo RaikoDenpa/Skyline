@@ -13,7 +13,8 @@ kitty fish fastfetch cava btop eza bat fd ripgrep fzf zoxide
 unzip 7zip wget nano man-db
 
 # apps
-firefox nautilus gvfs gvfs-mtp file-roller loupe mpv yt-dlp pavucontrol
+firefox nautilus gvfs gvfs-mtp file-roller loupe mpv mpv-mpris yt-dlp pavucontrol
+spotify-launcher curl
 
 # fonts
 ttf-ibm-plex noto-fonts noto-fonts-cjk noto-fonts-emoji

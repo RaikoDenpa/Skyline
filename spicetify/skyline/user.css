@@ -1,0 +1,13 @@
+/* colours do most of the work, see color.ini */
+
+/* the green play buttons and progress bar */
+.main-playButton-PlayButton > .ButtonInner,
+.encore-bright-accent-set {
+    --background-base: var(--spice-button) !important;
+    --background-highlight: var(--spice-button-active) !important;
+    --background-press: var(--spice-button-active) !important;
+}
+
+.x-progressBar-fillColor {
+    background-color: var(--spice-button) !important;
+}

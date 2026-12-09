@@ -23,9 +23,15 @@ MouseArea {
         spacing: 12
 
         Icon {
-            name: "bell"
-            color: Theme.pink
-            visible: Notifs.all.length > 0
+            name: "coffee"
+            color: Theme.iris
+            visible: Ui.caffeine
+        }
+
+        Icon {
+            name: Ui.dnd ? "dnd" : "bell"
+            color: Ui.dnd ? Theme.muted : Theme.pink
+            visible: Ui.dnd || Notifs.all.length > 0
         }
 
         Icon {

@@ -28,13 +28,28 @@ Each workspace is a floor with six windows, one lit per open app. Purple is
 where you are, light pink is everywhere else, red wants attention. Scroll on it to
 switch, scroll on the status icons for volume. The clock opens the calendar.
 
+## Widgets
+
+On an empty workspace the desktop shows a clock with the weather, whatever music is
+playing (album art, a seek bar, a visualizer) and CPU, memory, temperature and disk.
+`Super D` brings the same thing up over your windows, with Do Not Disturb and Stay
+Awake switches. While music plays, the bar grows a little equaliser.
+
+The media card follows any player: Spotify, Firefox, mpv. Its accent colour comes
+from the album cover. Weather city, Fahrenheit and turning widgets off are in
+`quickshell/services/Prefs.qml`.
+
+Spotify is themed with Spicetify. Spotify updates wipe that, so after one runs
+`spicetify apply` (or the installer) again.
+
 ## Icons
 
 All drawn in `quickshell/widgets/Icon.qml` as two strokes on a 24px grid. Launcher
 icons go by app category; set `appGlyphs: false` in `services/Theme.qml` to get the
 apps' own icons back.
 
-Wallpaper is `wallpaper/wallpaper.png`, the fetch picture is `fastfetch/logo.png` (any
+Wallpaper is `wallpaper/wallpaper.png`, login and lock use `login/background.png` (rerun
+the installer after changing that one), the fetch picture is `fastfetch/logo.png` (any
 square png).
 
 ## Keys
@@ -44,6 +59,7 @@ square png).
 | `Super Return` | kitty |
 | `Super Space` | launcher |
 | `Super N` | calendar, sound, notifications |
+| `Super D` | dashboard |
 | `Super Esc` | lock / suspend / log out / power |
 | `Super Shift Esc` | lock now |
 | `Super E` / `B` / `X` | files / browser / VS Code |

@@ -18,6 +18,7 @@ super("period", run("rofi -modes emoji -show emoji"))
 
 super("Space",          shell("launcher"))
 super("N",              shell("panel"))
+super("D",              shell("dashboard"))
 super("Escape",         shell("session"))
 super("SHIFT + Escape", run("~/.config/hypr/lock.sh"))
 
