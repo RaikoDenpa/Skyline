@@ -33,5 +33,4 @@ hl.layer_rule({ match = { namespace = "^skyline:notify$" }, animation = "slide r
 hl.layer_rule({ match = { namespace = "^skyline:osd$" },    animation = "fade" })
 hl.layer_rule({ match = { namespace = "^rofi$" },           animation = "fade" })
 hl.layer_rule({ match = { namespace = "^skyline:wallpaper$" }, no_anim = true })
-hl.layer_rule({ match = { namespace = "^skyline:widgets$" },   no_anim = true }) -- fades itself
 hl.layer_rule({ match = { namespace = "^selection$" },      no_anim = true }) -- slurp

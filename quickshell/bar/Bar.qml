@@ -15,11 +15,6 @@ PanelWindow {
     color: Theme.base
     WlrLayershell.namespace: "skyline:bar"
 
-    IdleInhibitor {
-        window: root
-        enabled: Ui.caffeine
-    }
-
     Component.onCompleted: Ui.bars = [...Ui.bars, root]
     Component.onDestruction: Ui.bars = Ui.bars.filter(b => b !== root)
 
@@ -36,10 +31,6 @@ PanelWindow {
     Column {
         anchors { bottom: parent.bottom; bottomMargin: 12; horizontalCenter: parent.horizontalCenter }
         spacing: 16
-
-        Playing {
-            anchors.horizontalCenter: parent.horizontalCenter
-        }
 
         Tray {
             anchors.horizontalCenter: parent.horizontalCenter

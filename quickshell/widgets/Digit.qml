@@ -7,7 +7,6 @@ Shape {
 
     property int value
     property color color
-    property real stroke: 2
 
     readonly property var paths: [
         "M3 1 H7 L9 3 V15 L7 17 H3 L1 15 V3 Z",
@@ -28,7 +27,7 @@ Shape {
 
     ShapePath {
         strokeColor: root.color
-        strokeWidth: root.stroke
+        strokeWidth: 2
         fillColor: "transparent"
         capStyle: ShapePath.RoundCap
         joinStyle: ShapePath.RoundJoin

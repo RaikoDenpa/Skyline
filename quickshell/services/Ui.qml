@@ -8,8 +8,6 @@ Singleton {
     id: root
 
     property string open: ""
-    property bool dnd: false
-    property bool caffeine: false
     property var trayItem: null
     property list<QtObject> bars
 

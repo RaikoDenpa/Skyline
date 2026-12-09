@@ -1,3 +1,2 @@
 visual-studio-code-bin
 rose-pine-cursor
-spicetify-cli

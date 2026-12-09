@@ -30,8 +30,6 @@ Singleton {
 
         onNotification: n => {
             n.tracked = true;
-            if (Ui.dnd && n.urgency !== NotificationUrgency.Critical)
-                return;
             n.closed.connect(() => root.toasts = root.toasts.filter(t => t !== n));
             root.toasts = [n, ...root.toasts].slice(0, 4);
         }

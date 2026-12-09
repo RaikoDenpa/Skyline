@@ -3,7 +3,6 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import qs.bar
-import qs.desktop
 import qs.drawers
 import qs.services
 
@@ -16,7 +15,6 @@ ShellRoot {
     Shortcut { name: "launcher"; description: "Launcher" }
     Shortcut { name: "panel"; description: "Calendar, sound, notifications" }
     Shortcut { name: "session"; description: "Lock, log out, power" }
-    Shortcut { name: "dashboard"; description: "Clock, music, system" }
 
     // qs -p ~/.config/quickshell/skyline ipc call ui toggle launcher
     IpcHandler {
@@ -31,17 +29,11 @@ ShellRoot {
 
     Variants {
         model: Quickshell.screens
-        DesktopWidgets {}
-    }
-
-    Variants {
-        model: Quickshell.screens
         Bar {}
     }
 
     Launcher {}
     Panel {}
-    Dashboard {}
     Session {}
     TrayMenu {}
     Toasts {}
